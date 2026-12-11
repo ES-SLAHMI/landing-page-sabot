@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
-import { colorById, formatDh, MAX_QTY, PRICE } from '../content/product.js';
+import { COLORS, colorById, formatDh, MAX_QTY, PRICE, SIZES } from '../content/product.js';
+import Photo from './Photo.jsx';
 import { isMoroccanPhone } from '../lib/phone.js';
 import { clearAttempt, getAttempt, saveErrorMessage, submitOrder } from '../lib/orders.js';
 import { trackPurchase } from '../lib/pixel.js';
@@ -8,7 +9,7 @@ import { readUtm } from '../lib/utm.js';
 
 const EMPTY = { name: '', phone: '', city: '', address: '' };
 
-export default function OrderForm({ colorId, size, qty, onQty, onInvalid, onResetSelection, onConfirmed }) {
+export default function OrderForm({ colorId, size, qty, onColor, onSize, onQty, onResetSelection, onConfirmed }) {
   const [fields, setFields] = useState(EMPTY);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle');
@@ -37,7 +38,6 @@ export default function OrderForm({ colorId, size, qty, onQty, onInvalid, onRese
     if (fields.city.trim().length < 2) next.city = 'Indiquez votre ville.';
     if (fields.address.trim().length < 5) next.address = 'Indiquez l’adresse de livraison.';
     setErrors(next);
-    onInvalid({ color: Boolean(next.color), size: Boolean(next.size) });
 
     if (Object.keys(next).length) {
       if (next.color) scrollToId('coloris');
@@ -144,7 +144,47 @@ export default function OrderForm({ colorId, size, qty, onQty, onInvalid, onRese
         <div className="order-intro">
           <p className="index">04 — Commande</p>
           <h2 id="order-title">Votre paire.</h2>
-          <p>Remplissez le formulaire. Vous payez en espèces à la réception.</p>
+          <p>Choisissez le coloris et la pointure, puis remplissez le formulaire. Vous payez en espèces à la réception.</p>
+          <div className="order-choice" id="coloris">
+            <p className="order-choice-label">Coloris</p>
+            <div className="order-colors" role="group" aria-label="Coloris">
+              {COLORS.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  className="order-color"
+                  aria-pressed={item.id === colorId}
+                  onClick={() => {
+                    onColor(item.id);
+                    setErrors((current) => ({ ...current, color: '' }));
+                  }}
+                >
+                  <Photo webp={item.webp} src={item.image} alt="" />
+                  <span>{item.label}</span>
+                </button>
+              ))}
+            </div>
+            {errors.color ? <p className="field-error">{errors.color}</p> : null}
+          </div>
+          <div className="order-choice sizes" id="pointure">
+            <p className="order-choice-label">Pointure</p>
+            <div className="size-list" role="group" aria-label="Pointure">
+              {SIZES.map((value) => (
+                <button
+                  key={value}
+                  type="button"
+                  aria-pressed={size === value}
+                  onClick={() => {
+                    onSize(value);
+                    setErrors((current) => ({ ...current, size: '' }));
+                  }}
+                >
+                  {value}
+                </button>
+              ))}
+            </div>
+            {errors.size ? <p className="field-error">{errors.size}</p> : null}
+          </div>
           <dl className="summary">
             <div>
               <dt>Modèle</dt>
@@ -193,13 +233,11 @@ export default function OrderForm({ colorId, size, qty, onQty, onInvalid, onRese
         </div>
 
         <form className="order-form" noValidate onSubmit={onSubmit}>
-          {(errors.color || errors.size || saveError) && (
+          {saveError ? (
             <div className="form-alert" role="alert">
-              {errors.color ? <p>{errors.color}</p> : null}
-              {errors.size ? <p>{errors.size}</p> : null}
-              {saveError ? <p>{saveError}</p> : null}
+              <p>{saveError}</p>
             </div>
-          )}
+          ) : null}
 
           <label htmlFor="name">
             Nom complet

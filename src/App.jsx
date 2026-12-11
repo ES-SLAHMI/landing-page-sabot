@@ -15,7 +15,6 @@ export default function App() {
   const [colorId, setColorId] = useState(null);
   const [size, setSize] = useState(null);
   const [qty, setQty] = useState(1);
-  const [alerts, setAlerts] = useState({ color: false, size: false });
   const [ordered, setOrdered] = useState(false);
 
   useEffect(() => {
@@ -44,34 +43,19 @@ export default function App() {
       <Hero />
       <main>
         <Gallery />
-        <div id="coloris">
-          <ColorStudy
-            colorId={colorId}
-            size={size}
-            colorError={alerts.color}
-            sizeError={alerts.size}
-            onColor={(id) => {
-              setColorId(id);
-              setAlerts((current) => ({ ...current, color: false }));
-            }}
-            onSize={(value) => {
-              setSize(value);
-              setAlerts((current) => ({ ...current, size: false }));
-            }}
-          />
-        </div>
+        <ColorStudy colorId={colorId} size={size} onColor={setColorId} onSize={setSize} />
         <Campaign />
         <OrderForm
           colorId={colorId}
           size={size}
           qty={qty}
+          onColor={setColorId}
+          onSize={setSize}
           onQty={(value) => setQty(Math.min(MAX_QTY, Math.max(1, value)))}
-          onInvalid={setAlerts}
           onConfirmed={() => setOrdered(true)}
           onResetSelection={() => {
             setColorId(null);
             setSize(null);
-            setAlerts({ color: false, size: false });
             setOrdered(false);
           }}
         />

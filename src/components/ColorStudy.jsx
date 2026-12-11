@@ -1,7 +1,9 @@
 import Photo from './Photo.jsx';
 import { COLORS, SIZES } from '../content/product.js';
 
-export default function ColorStudy({ colorId, size, onColor, onSize, colorError, sizeError }) {
+export default function ColorStudy({ colorId, size, onColor, onSize }) {
+  const chosen = COLORS.find((color) => color.id === colorId);
+
   return (
     <section className="study" aria-labelledby="color-title">
       <div className="study-ground" aria-hidden="true">
@@ -33,15 +35,9 @@ export default function ColorStudy({ colorId, size, onColor, onSize, colorError,
           );
         })}
       </div>
-      {colorError ? (
-        <p className="choice-error" role="alert">
-          Choisissez un coloris pour continuer.
-        </p>
-      ) : (
-        <p className="choice-status">{colorId ? `Coloris choisi : ${COLORS.find((c) => c.id === colorId).label}` : 'Aucun coloris choisi.'}</p>
-      )}
+      <p className="choice-status">{chosen ? `Coloris choisi : ${chosen.label}` : 'Aucun coloris choisi.'}</p>
 
-      <div className="sizes" id="pointure">
+      <div className="sizes">
         <h3>Pointure</h3>
         <div className="size-list" role="group" aria-label="Pointure">
           {SIZES.map((value) => (
@@ -50,13 +46,7 @@ export default function ColorStudy({ colorId, size, onColor, onSize, colorError,
             </button>
           ))}
         </div>
-        {sizeError ? (
-          <p className="choice-error" role="alert">
-            Choisissez une pointure pour continuer.
-          </p>
-        ) : (
-          <p className="choice-status">{size ? `Pointure choisie : ${size}` : 'Aucune pointure choisie.'}</p>
-        )}
+        <p className="choice-status">{size ? `Pointure choisie : ${size}` : 'Aucune pointure choisie.'}</p>
       </div>
     </section>
   );
