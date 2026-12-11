@@ -14,25 +14,12 @@ export default function Hero() {
     <header className="hero">
       <div className="hero-media">
         <Photo
-          className="hero-ground"
-          webp="/media/campaign/plaster.webp"
-          src="/media/campaign/plaster.jpg"
-          alt=""
+          className="hero-visual"
+          webp="/media/studio-camel.webp"
+          src="/media/studio-camel.jpg"
+          alt="Sabot à boucle camel"
           priority
         />
-        <video
-          className="hero-video"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          poster="/media/arrangement.jpg"
-          aria-label="Vidéo du sabot à boucle"
-        >
-          <source src="/media/video-hero.web.mp4" type="video/mp4" />
-          <source src="/media/video-hero.mp4" type="video/mp4" />
-        </video>
         <p className="spine">Maroc Qualité</p>
       </div>
 

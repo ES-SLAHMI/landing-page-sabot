@@ -109,14 +109,14 @@ p {
   object-fit: cover;
 }
 
-.hero-video {
-  position: relative;
+.hero-visual {
+  position: absolute;
+  inset: 0;
   z-index: 1;
-  aspect-ratio: 9 / 16;
-  width: auto;
-  height: 88%;
-  max-width: calc(100% - 1.2rem);
-  object-fit: contain;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 62%;
 }
 
 .spine {
@@ -328,7 +328,7 @@ p {
 }
 
 .frame-main {
-  min-height: 108vw;
+  min-height: 72vw;
 }
 
 .frame img,
@@ -337,7 +337,8 @@ p {
   inset: 0.65rem;
   width: calc(100% - 1.3rem);
   height: calc(100% - 1.3rem);
-  object-fit: contain;
+  object-fit: cover;
+  object-position: center;
   background: #efe6da;
 }
 
@@ -846,8 +847,8 @@ p {
     grid-template-rows: minmax(0, 1fr);
   }
 
-  .hero-video {
-    height: 94%;
+  .hero-visual {
+    object-position: center 55%;
   }
 
   .hero-plate {
@@ -880,18 +881,12 @@ p {
 
   .frame-main {
     grid-row: span 2;
-    min-height: 78vh;
+    min-height: 72vh;
   }
 
   .frame-video,
   .frame-side {
-    min-height: 38vh;
-  }
-
-  .frame-wide,
-  .frame-replay {
-    grid-column: 1 / -1;
-    min-height: 52vh;
+    min-height: 34vh;
   }
 
   .band {

@@ -9,7 +9,7 @@ export default function Gallery() {
       <div className="section-head">
         <p className="index">01 — Images</p>
         <h2 id="gallery-title">La paire, telle qu’elle part.</h2>
-        <p className="lede">Photos et vidéos du modèle que vous recevez.</p>
+        <p className="lede">Photos et vidéo du modèle que vous recevez.</p>
       </div>
       <p className="watermark" aria-hidden="true">
         Sabot
@@ -17,53 +17,32 @@ export default function Gallery() {
       <div className="gallery-grid">
         <figure className="frame frame-main">
           <Photo
-            webp="/media/arrangement.webp"
-            src="/media/arrangement.jpg"
-            alt="Sabots à boucle noir, marron foncé, camel et beige"
+            webp="/media/studio-trio.webp"
+            src="/media/studio-trio.jpg"
+            alt="Sabots à boucle beige, noir et marron foncé"
           />
-          <figcaption>Quatre coloris</figcaption>
+          <figcaption>Beige, noir, marron</figcaption>
+        </figure>
+        <figure className="frame frame-side">
+          <Photo
+            webp="/media/studio-buckle.webp"
+            src="/media/studio-buckle.jpg"
+            alt="Bride et boucle dorée du sabot camel"
+          />
+          <figcaption>La boucle</figcaption>
         </figure>
         <figure className="frame frame-video">
           <video
             controls
             playsInline
             preload="none"
-            poster="/media/display.jpg"
-            aria-label="Deuxième vidéo du sabot à boucle"
-          >
-            <source src="/media/video-detail.web.mp4" type="video/mp4" />
-            <source src="/media/video-detail.mp4" type="video/mp4" />
-          </video>
-          <figcaption>Vidéo</figcaption>
-        </figure>
-        <figure className="frame frame-side">
-          <Photo
-            webp="/media/display.webp"
-            src="/media/display.jpg"
-            alt="Sabot à boucle marron foncé, présenté avec les autres coloris"
-          />
-          <figcaption>Détail</figcaption>
-        </figure>
-        <figure className="frame frame-wide">
-          <Photo
-            webp="/media/lineup.webp"
-            src="/media/lineup.jpg"
-            alt="Sabots à boucle alignés, pointures 36 à 41"
-          />
-          <figcaption>Pointures 36 à 41</figcaption>
-        </figure>
-        <figure className="frame frame-replay">
-          <video
-            controls
-            playsInline
-            preload="none"
-            poster="/media/arrangement.jpg"
-            aria-label="Vidéo du sabot à boucle, avec le son"
+            poster="/media/studio-camel.jpg"
+            aria-label="Vidéo du sabot à boucle"
           >
             <source src="/media/video-hero.web.mp4" type="video/mp4" />
             <source src="/media/video-hero.mp4" type="video/mp4" />
           </video>
-          <figcaption>Revoir la vidéo</figcaption>
+          <figcaption>Vidéo</figcaption>
         </figure>
       </div>
     </section>
