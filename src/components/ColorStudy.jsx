@@ -23,7 +23,7 @@ export default function ColorStudy({ colorId, size, onColor, onSize, colorError,
               aria-pressed={selected}
               onClick={() => onColor(color.id)}
             >
-              <Photo webp={color.webp} src={color.image} alt="" style={color.focus ? { objectPosition: color.focus } : undefined} />
+              <Photo webp={color.webp} src={color.image} alt="" />
               <span className="color-caption">
                 <i className="swatch" style={{ background: color.swatch }} aria-hidden="true" />
                 <span>{color.label}</span>
