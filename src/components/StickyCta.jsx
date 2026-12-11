@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { formatDh, PRICE } from '../content/product.js';
 import { trackInitiateCheckout } from '../lib/pixel.js';
 import { scrollToId } from '../lib/scroll.js';
+import WhatsAppLink from './WhatsAppLink.jsx';
 
 export default function StickyCta({ hidden }) {
   const [pastHero, setPastHero] = useState(false);
@@ -31,14 +32,17 @@ export default function StickyCta({ hidden }) {
   const show = pastHero && !formVisible && !hidden;
 
   return (
-    <div className={`dock ${show ? 'is-visible' : ''}`} aria-hidden={show ? undefined : true}>
-      <div>
-        <strong>{formatDh(PRICE)}</strong>
-        <span>Livraison incluse</span>
+    <>
+      <WhatsAppLink className={`wa-float${show ? ' is-raised' : ''}`} iconOnly />
+      <div className={`dock ${show ? 'is-visible' : ''}`} aria-hidden={show ? undefined : true}>
+        <div>
+          <strong>{formatDh(PRICE)}</strong>
+          <span>Livraison incluse</span>
+        </div>
+        <a className="dock-order" href="#commander" onClick={order}>
+          Commander
+        </a>
       </div>
-      <a href="#commander" onClick={order}>
-        Commander
-      </a>
-    </div>
+    </>
   );
 }

@@ -36,6 +36,9 @@ export const COLORS = [
 
 export const SIZES = [36, 37, 38, 39, 40, 41];
 
+export const WHATSAPP_NUMBER = '+212 716-620617';
+export const WHATSAPP_URL = `https://wa.me/212716620617?text=${encodeURIComponent('Bonjour, je souhaite commander le sabot à boucle.')}`;
+
 // Replace with the exact delay and shipping terms before the ads go live.
 // Do not invent a number of days or a fee here.
 export const EXCHANGE_POLICY =

@@ -12,7 +12,7 @@ const ITEMS = [
   },
   {
     q: 'Comment commander ?',
-    a: 'Choisissez un coloris et une pointure, indiquez la quantité, puis remplissez le formulaire. Aucun paiement en ligne n’est demandé.',
+    a: 'Choisissez un coloris et une pointure, indiquez la quantité, puis remplissez le formulaire. Vous pouvez aussi écrire sur WhatsApp au +212 716-620617. Aucun paiement en ligne n’est demandé.',
   },
   {
     q: 'Comment fonctionne le paiement à la livraison ?',

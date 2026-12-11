@@ -5,6 +5,7 @@ import { isMoroccanPhone } from '../lib/phone.js';
 import { clearAttempt, getAttempt, saveErrorMessage, submitOrder } from '../lib/orders.js';
 import { trackPurchase } from '../lib/pixel.js';
 import { scrollToId } from '../lib/scroll.js';
+import WhatsAppLink from './WhatsAppLink.jsx';
 import { readUtm } from '../lib/utm.js';
 
 const EMPTY = { name: '', phone: '', city: '', address: '' };
@@ -133,6 +134,7 @@ export default function OrderForm({ colorId, size, qty, onColor, onSize, onQty, 
           <button type="button" className="btn btn-light" onClick={another}>
             Passer une autre commande
           </button>
+          <WhatsAppLink>Écrire sur WhatsApp</WhatsAppLink>
         </div>
       </section>
     );
@@ -266,6 +268,7 @@ export default function OrderForm({ colorId, size, qty, onColor, onSize, onQty, 
           <button className="btn btn-light" type="submit" disabled={status === 'saving'} aria-busy={status === 'saving'}>
             {status === 'saving' ? 'Enregistrement…' : 'Confirmer ma commande'}
           </button>
+          <WhatsAppLink>Écrire sur WhatsApp</WhatsAppLink>
         </form>
       </div>
     </section>

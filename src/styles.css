@@ -231,6 +231,56 @@ p {
   cursor: wait;
 }
 
+.whatsapp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 0.65rem;
+  padding: 0.75rem 1rem;
+  background: #1f6b45;
+  color: #f6f0e6;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.72rem;
+}
+
+.whatsapp svg {
+  flex: none;
+}
+
+.whatsapp-quiet {
+  width: auto;
+  margin: 0.9rem auto 0;
+  padding-inline: 1.1rem;
+}
+
+.wa-float {
+  position: fixed;
+  z-index: 30;
+  right: 1rem;
+  bottom: 1rem;
+  width: 60px;
+  height: 60px;
+  margin: 0;
+  padding: 0;
+  border-radius: 50%;
+  background: #1f6b45;
+  color: #f6f0e6;
+  box-shadow: 0 10px 24px rgba(28, 20, 15, 0.28);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wa-float svg {
+  width: 30px;
+  height: 30px;
+}
+
 .section-head,
 .gallery-grid,
 .study .section-head,
@@ -943,9 +993,10 @@ p {
     font-size: 0.78rem;
   }
 
-  .dock a {
+  .dock-order {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     min-height: 46px;
     padding: 0.75rem 0.85rem;
     background: var(--ink);
@@ -954,6 +1005,13 @@ p {
     text-transform: uppercase;
     letter-spacing: 0.12em;
     font-size: 0.7rem;
+  }
+
+  .wa-float,
+  .wa-float.is-raised {
+    top: 0.85rem;
+    right: 0.85rem;
+    bottom: auto;
   }
 }
 
