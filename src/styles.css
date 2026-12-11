@@ -371,41 +371,36 @@ p {
 
 .frame {
   position: relative;
-  min-height: 68vw;
+  min-height: 0;
   margin: 0;
+  padding: 0.65rem;
   background: rgba(251, 247, 242, 0.78);
   overflow: hidden;
 }
 
-.frame-main {
-  min-height: 72vw;
+.frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #efe6da;
 }
 
 .frame-video {
   min-height: 0;
   width: min(100%, 340px);
   aspect-ratio: 9 / 16;
+  padding: 0;
   justify-self: center;
   align-self: start;
   background: #1c140f;
 }
 
 .frame-video video {
+  position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-
-.frame img,
-.frame video {
-  position: absolute;
-  inset: 0.65rem;
-  width: calc(100% - 1.3rem);
-  height: calc(100% - 1.3rem);
-  object-fit: cover;
-  object-position: center;
-  background: #efe6da;
 }
 
 .frame figcaption,
@@ -1050,8 +1045,9 @@ p {
   }
 
   .gallery-grid {
-    grid-template-columns: 1.2fr 0.8fr;
+    grid-template-columns: 1fr 1fr;
     gap: 0.9rem;
+    align-items: start;
   }
 
   .proof-row {
@@ -1060,16 +1056,11 @@ p {
   }
 
   .frame-main {
-    grid-row: span 2;
-    min-height: 72vh;
-  }
-
-  .frame-side {
-    min-height: 34vh;
+    grid-column: 1 / -1;
   }
 
   .frame-video {
-    width: min(100%, 300px);
+    width: min(100%, 280px);
     min-height: 0;
   }
 
