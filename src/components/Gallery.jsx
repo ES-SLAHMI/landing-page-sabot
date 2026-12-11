@@ -33,9 +33,11 @@ export default function Gallery() {
         </figure>
         <figure className="frame frame-video">
           <video
-            controls
+            autoPlay
+            muted
+            loop
             playsInline
-            preload="none"
+            preload="auto"
             poster="/media/studio-camel.jpg"
             aria-label="Vidéo du sabot à boucle"
           >
@@ -44,6 +46,28 @@ export default function Gallery() {
           </video>
           <figcaption>Vidéo</figcaption>
         </figure>
+      </div>
+      <div className="proof">
+        <p className="index">Stock</p>
+        <p className="proof-title">Les paires, photographiées avant l’envoi.</p>
+        <div className="proof-row">
+          <figure>
+            <Photo
+              webp="/media/stock-colors.webp"
+              src="/media/stock-colors.jpg"
+              alt="Quatre sabots à boucle : camel, noir, beige et marron foncé, posés sur leurs boîtes"
+            />
+            <figcaption>Quatre coloris</figcaption>
+          </figure>
+          <figure>
+            <Photo
+              webp="/media/stock-sizes.webp"
+              src="/media/stock-sizes.jpg"
+              alt="Sabots à boucle en boîte, avec la pointure, et une semelle retournée"
+            />
+            <figcaption>En boîte</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
   );
